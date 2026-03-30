@@ -61,12 +61,12 @@ jobs:
         strategy:
             matrix:
                 php: ['8.4', '8.5']
-                flags: ['--prefer-lowest', '--prefer-stable']
+                flags: ['--prefer-stable']
                 symfony-version: ['7.4.*', '8.0.*']
                 include:
                     - php: '8.4'
                       symfony-version: '7.4.*'
-                    - php: '8.4'
+                    - php: '8.5'
                       symfony-version: '8.0.*'
             fail-fast: false
         steps:
