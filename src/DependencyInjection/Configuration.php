@@ -24,7 +24,6 @@ class Configuration implements ConfigurationInterface
         $treeBuilder = new TreeBuilder('novaway_feature_flag');
         $rootNode = $treeBuilder->getRootNode();
 
-        /* @phpstan-ignore-next-line */
         $rootNode
             ->children()
                 ->scalarNode('default_manager')->defaultValue('default')->end()
