@@ -9,8 +9,6 @@
 
 The FeatureFlagBundle is a bundle to manage features flags in your Symfony applications.
 
-⚠️ You're currently reading the documentation for the next major version. Refer to the [2.x documentation](https://github.com/novaway/NovawayFeatureFlagBundle/tree/2.x) to read the stable version documentation.
-
 ## Compatibility
 
 This bundle is tested with at least all maintained Symfony version.
@@ -209,6 +207,32 @@ class MyController extends Controller
     }
 }
 ```
+
+### API Controller
+
+The bundle provides an API controller that exposes feature flags via REST endpoints:
+
+- `GET /features` - Get all feature flags
+
+To enable the API controller, you need to register its routes in your routing configuration:
+
+```yaml
+# config/routes.yaml (or app/config/routing.yml for older Symfony versions)
+feature_api:
+    resource: '@NovawayFeatureFlagBundle/Resources/config/routing.yml'
+```
+
+You can also register endpoints manually:
+
+```yaml
+features_all:
+    path: /features
+    defaults:
+        _controller: Novaway\Bundle\FeatureFlagBundle\Controller\FeatureApiController::all
+    methods: [GET]
+```
+
+The API returns JSON responses with feature flag data including key, description, and enabled status.
 
 ### Implement your own storage provider
 
